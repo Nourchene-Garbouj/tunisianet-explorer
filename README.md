@@ -25,7 +25,16 @@ npm -v
 
 ---
 
-## 2. Lancer le backend (Go + Echo)
+## 2.Points clés du projet
+
+
+-Scraping temps réel maîtrisé : pas d'API officielle disponible côté Tunisianet → extraction directe du HTML avec Colly, sélecteurs CSS adaptés à la structure PrestaShop réelle du site.
+-Architecture découplée : backend Go (API REST stateless) totalement indépendant du frontend Next.js, communication exclusivement en JSON —le frontend ne touche jamais directement au site cible.
+-Cache mémoire applicatif : limite la charge sur le site scrapé et améliore les temps de réponse (TTL 10 min pour les recherches, 30 min pour les fiches produit).
+-Typage strict de bout en bout : structs Go côté backend, interfaces TypeScript côté frontend, contrat de données partagé de façon cohérente.
+-UI sur-mesure : palette de couleurs personnalisée (bleu / vert / violet) via une configuration Tailwind dédiée, composants React réutilisables.
+
+## 3. Lancer le backend (Go + Echo)
 
 ```bash
 cd backend
@@ -57,7 +66,7 @@ curl "http://localhost:8080/api/search?q=laptop"
 
 ---
 
-## 3. Lancer le frontend (Next.js)
+## 4. Lancer le frontend (Next.js)
 
 Dans un **second terminal** :
 
@@ -79,7 +88,7 @@ Si votre backend tourne sur un autre port/hôte, modifiez cette valeur.
 
 ---
 
-## 4. Utilisation
+## 5. Utilisation
 
 1. Ouvrez **http://localhost:3000**
 2. Tapez un mot-clé dans la barre de recherche (ex: `laptop`, `iphone`, `four`)
@@ -92,7 +101,7 @@ Si votre backend tourne sur un autre port/hôte, modifiez cette valeur.
 
 ---
 
-## 5. Structure du projet
+## 6. Structure du projet
 
 ```
 tunisianet-app/
@@ -131,7 +140,7 @@ tunisianet-app/
 
 ---
 
-## 6. Notes importantes
+## 7. Notes importantes
 
 - **Cache** : le backend garde les résultats de recherche en cache mémoire
   pendant 10 minutes et les pages produit pendant 30 minutes, pour éviter de
@@ -149,7 +158,7 @@ tunisianet-app/
 
 ---
 
-## 7. Dépannage rapide
+## 8. Dépannage rapide
 
 | Problème | Solution |
 |---|---|
