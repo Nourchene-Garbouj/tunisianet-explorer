@@ -1,0 +1,8 @@
+# Binaries
+/tunisianet-scraper
+*.exe
+*.test
+
+# Go workspace
+go.work
+go.work.sum
